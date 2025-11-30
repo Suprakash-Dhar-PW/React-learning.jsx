@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";  
-import { Header } from "../components/Header";
-import { formatMoney } from "../utils/money";
+import { Header } from "../../components/Header";
+import { formatMoney } from "../../utils/money";
 import "./HomePage.css";
 
 export function HomePage({cart}) {
@@ -9,7 +9,6 @@ export function HomePage({cart}) {
 
   useEffect(() => {
     axios.get("/api/products").then((response) => {
-      console.log("Products API response:", response.data);
       setProducts(response.data);
     });
   }, []);
