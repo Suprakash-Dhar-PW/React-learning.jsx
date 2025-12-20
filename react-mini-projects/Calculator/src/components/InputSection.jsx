@@ -1,9 +1,9 @@
 import styles from './InputSection.module.css';
 
-let InputSection = () =>{
+let InputSection = ({displayVal}) =>{
 
   return(
-    <input type="text" className={styles.display}/>
+    <input type="text" className={styles.display} value={displayVal} readOnly />
   );
 
 }
