@@ -1,0 +1,12 @@
+.sdItem{
+  background-color: khaki;
+}
+
+.sdSpan{
+  font-weight: bold;
+  color: orangered;
+}
+
+.button{
+  float: right;
+}
