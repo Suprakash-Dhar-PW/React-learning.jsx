@@ -3,7 +3,7 @@ import Button from "./Button";
 
 let ButtonsContainer = ({ onButtonClick, data }) => {
   return (
-    <div className={styles.buttonsContainer}>
+    <div className={`${styles.buttonsContainer} pb-3 pt-3 bg-dark`}>
       {data.map((item) => {
         return (
           <Button

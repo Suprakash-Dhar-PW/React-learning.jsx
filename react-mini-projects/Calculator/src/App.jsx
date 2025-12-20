@@ -1,5 +1,7 @@
 import InputSection from "./components/InputSection";
+import Container from "./components/Container";
 import styles from "./App.module.css";
+import "bootstrap/dist/css/bootstrap.min.css";
 import ButtonsContainer from "./components/ButtonsContainer";
 import { useState } from "react";
 
@@ -56,15 +58,30 @@ function App() {
     {
       btnData: ".",
     },
+    {
+      btnData: "⌫",
+    },
   ];
 
   let [calVal, setCalVal] = useState("");
+  const [justEvaluated, setJustEvaluated] = useState(false);
   const onButtonClick = (buttonText) => {
     if (buttonText === "C") {
       setCalVal("");
+      setJustEvaluated(false);
+      return;
     } else if (buttonText === "=") {
       let result = eval(calVal);
-      setCalVal(result);
+      setCalVal(result.toString());
+      setJustEvaluated(true);
+    } else if (buttonText === "⌫") {
+      setCalVal((prev) => {
+        if (prev === "") return "";
+        if (justEvaluated) return "";
+        return prev.slice(0, -1);
+      });
+      setJustEvaluated(false);
+      return;
     } else {
       const newDisplayValue = calVal + buttonText;
       setCalVal(newDisplayValue);
@@ -72,15 +89,18 @@ function App() {
   };
 
   return (
-    <>
-      <div className={styles.calculator}>
-        <InputSection displayVal={calVal}></InputSection>
-        <ButtonsContainer
-          onButtonClick={onButtonClick}
-          data={data}
-        ></ButtonsContainer>
+    <Container>
+      <div>
+        <h1 className="text-center">Calculator</h1>
+        <div className={`${styles.calculator} bg-dark`}>
+          <InputSection displayVal={calVal}></InputSection>
+          <ButtonsContainer
+            onButtonClick={onButtonClick}
+            data={data}
+          ></ButtonsContainer>
+        </div>
       </div>
-    </>
+    </Container>
   );
 }
 
