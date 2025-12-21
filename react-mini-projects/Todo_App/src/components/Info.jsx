@@ -1,53 +1,40 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { BiMessageAdd } from "react-icons/bi";
 
 function Info({ onNewItem }) {
-  let [todoName, setTodoName] = useState("");
-  let [todoDate, setTodoDate] = useState("");
+  const todoNameElement = useRef();
+  const todoDateElement = useRef();
 
-  const handleNameChange = (e) => {
-    setTodoName(e.target.value);
-  };
-  const handleDateChange = (e) => {
-    setTodoDate(e.target.value);
-  };
-
-  const handleAddbuttonClicked = () => {
+  const handleAddbuttonClicked = (e) => {
+    e.preventDefault();
+    const todoName = todoNameElement.current.value;
+    const todoDate = todoDateElement.current.value;
+    todoNameElement.current.value = "";
+    todoDateElement.current.value= "";
     onNewItem(todoName, todoDate);
-    setTodoName("");
-    setTodoDate("");
   };
 
   return (
-    <div className="row justify-content-center align-items-center mt-4 g-2">
-      <div className="col-6">
-        <input
-          type="text"
-          className="form-control"
-          placeholder="Enter task"
-          onChange={handleNameChange}
-          value={todoName}
-        />
-      </div>
+    <form className="row justify-content-center align-items-center mt-4 g-2" action="" onSubmit={handleAddbuttonClicked}>
+        <div className="col-6">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Enter task"
+            ref={todoNameElement}
+          />
+        </div>
 
-      <div className="col-3">
-        <input
-          type="date"
-          className="form-control"
-          onChange={handleDateChange}
-          value={todoDate}
-        />
-      </div>
+        <div className="col-3">
+          <input type="date" className="form-control" ref={todoDateElement} />
+        </div>
 
-      <div className="col-3">
-        <button
-          className="btn btn-success w-100"
-          onClick={handleAddbuttonClicked}
-        >
-          <BiMessageAdd />
-        </button>
-      </div>
-    </div>
+        <div className="col-3">
+          <button type="submit" className="btn btn-success w-100">
+            <BiMessageAdd />
+          </button>
+        </div>
+    </form>
   );
 }
 
